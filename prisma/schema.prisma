@@ -8,14 +8,64 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-enum Role { CUSTOMER VENDOR ADMIN }
-enum VendorType { ARTISAN HANDLOOM DESIGNER GUIDE PHOTOGRAPHER EXPERIENCE TRANSPORT HOMESTAY }
-enum ListingKind { CRAFT CLOTHING GUIDE PHOTOGRAPHY EXPERIENCE TRANSPORT STAY }
-enum VerificationStatus { PENDING APPROVED REJECTED }
-enum BookingStatus { DRAFT ENQUIRY PENDING_PAYMENT CONFIRMED CANCELLED COMPLETED REFUND_REQUESTED }
-enum DateCertainty { CONFIRMED ESTIMATED }
-enum Access { PUBLIC INVITATION_ONLY PERMISSION_REQUIRED }
-enum SupportStatus { OPEN RESOLVED }
+enum Role {
+  CUSTOMER
+  VENDOR
+  ADMIN
+}
+
+enum VendorType {
+  ARTISAN
+  HANDLOOM
+  DESIGNER
+  GUIDE
+  PHOTOGRAPHER
+  EXPERIENCE
+  TRANSPORT
+  HOMESTAY
+}
+
+enum ListingKind {
+  CRAFT
+  CLOTHING
+  GUIDE
+  PHOTOGRAPHY
+  EXPERIENCE
+  TRANSPORT
+  STAY
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum BookingStatus {
+  DRAFT
+  ENQUIRY
+  PENDING_PAYMENT
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+  REFUND_REQUESTED
+}
+
+enum DateCertainty {
+  CONFIRMED
+  ESTIMATED
+}
+
+enum Access {
+  PUBLIC
+  INVITATION_ONLY
+  PERMISSION_REQUIRED
+}
+
+enum SupportStatus {
+  OPEN
+  RESOLVED
+}
 
 model User {
   id            String   @id @default(cuid())
