@@ -27,6 +27,7 @@ export default async function Nav() {
         <div className="ml-auto flex items-center gap-3 text-sm">
           {session?.user ? (
             <>
+              <Link href="/bookings" className="hover:text-saffron-400">My Bookings</Link>
               <Link href="/dashboard" className="hover:text-saffron-400">Dashboard</Link>
               <form action={async () => { "use server"; await signOut({ redirectTo: "/" }); }}>
                 <button className="rounded border border-saffron-400 px-3 py-1">Sign out</button>
