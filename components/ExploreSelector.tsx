@@ -8,7 +8,9 @@ export type SelectorItem = {
   name: string;
   state: string;
   summary: string;
-  bestTime: string;
+  bestTime?: string;
+  href?: string;
+  cta?: string;
 };
 
 const ICONS: Record<string, string> = {
@@ -17,6 +19,9 @@ const ICONS: Record<string, string> = {
   digha: "\u{1F30A}",
   sundarbans: "\u{1F405}",
   dooars: "\u{1F98F}",
+  varanasi: "\u{1FA94}",
+  jaipur: "\u{1F3F0}",
+  kerala: "\u{1F334}",
 };
 
 const GRADIENTS: Record<string, string> = {
@@ -25,11 +30,14 @@ const GRADIENTS: Record<string, string> = {
   digha: "linear-gradient(135deg, #0b3c5d, #7ec8e3)",
   sundarbans: "linear-gradient(135deg, #0f1f17, #2f6b4a)",
   dooars: "linear-gradient(135deg, #1f4530, #c9a227)",
+  varanasi: "linear-gradient(135deg, #5b2a0e, #f2a541)",
+  jaipur: "linear-gradient(135deg, #a8325e, #f2b8a0)",
+  kerala: "linear-gradient(135deg, #0f3d2e, #5fb98a)",
 };
 
 const FALLBACK_GRADIENT = "linear-gradient(135deg, #16301f, #e58a1f)";
 
-export default function ExploreSelector({ items }: { items: SelectorItem[] }) {
+export default function ExploreSelector({ items, heightClass = "h-[620px] md:h-[440px]" }: { items: SelectorItem[]; heightClass?: string }) {
   const [active, setActive] = useState(0);
   const [shown, setShown] = useState(0);
   const count = items.length;
@@ -51,12 +59,14 @@ export default function ExploreSelector({ items }: { items: SelectorItem[] }) {
     <div
       role="group"
       aria-label="Destinations"
-      className="flex h-[620px] w-full flex-col overflow-hidden rounded-xl bg-forest-900 shadow-lg md:h-[440px] md:flex-row"
+      className={`flex w-full flex-col overflow-hidden rounded-xl bg-forest-900 text-left shadow-lg md:flex-row ${heightClass}`}
     >
       {items.map((d, i) => {
         const isActive = i === active;
         const visible = i < shown;
         const bg = `url('/images/destinations/${d.slug}.jpg'), ${GRADIENTS[d.slug] ?? FALLBACK_GRADIENT}`;
+        const href = d.href ?? `/explore/${d.slug}`;
+        const cta = d.cta ?? `Explore ${d.name}`;
         const interactiveClass =
           "absolute inset-0 block text-left text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-saffron-400";
 
@@ -76,9 +86,9 @@ export default function ExploreSelector({ items }: { items: SelectorItem[] }) {
               <span className="block font-serif text-xl font-bold">{d.name}</span>
               <span className="block text-xs text-sand-100">{d.state}</span>
               <span className="mt-1 block line-clamp-3 text-sm text-sand-50">{d.summary}</span>
-              <span className="mt-1 block line-clamp-2 text-xs text-sand-100">Best time: {d.bestTime}</span>
+              {d.bestTime && <span className="mt-1 block line-clamp-2 text-xs text-sand-100">Best time: {d.bestTime}</span>}
               <span className="mt-2 inline-block rounded bg-saffron-500 px-3 py-1 text-xs font-semibold text-forest-900">
-                {`Explore ${d.name} \u2192`}
+                {`${cta} \u2192`}
               </span>
             </span>
           </span>
@@ -106,7 +116,7 @@ export default function ExploreSelector({ items }: { items: SelectorItem[] }) {
               }`}
             />
             {isActive ? (
-              <Link href={`/explore/${d.slug}`} className={interactiveClass}>
+              <Link href={href} className={interactiveClass}>
                 {label}
               </Link>
             ) : (
