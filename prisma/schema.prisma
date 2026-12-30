@@ -1,0 +1,179 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role { CUSTOMER VENDOR ADMIN }
+enum VendorType { ARTISAN HANDLOOM DESIGNER GUIDE PHOTOGRAPHER EXPERIENCE TRANSPORT HOMESTAY }
+enum ListingKind { CRAFT CLOTHING GUIDE PHOTOGRAPHY EXPERIENCE TRANSPORT STAY }
+enum VerificationStatus { PENDING APPROVED REJECTED }
+enum BookingStatus { DRAFT ENQUIRY PENDING_PAYMENT CONFIRMED CANCELLED COMPLETED REFUND_REQUESTED }
+enum DateCertainty { CONFIRMED ESTIMATED }
+enum Access { PUBLIC INVITATION_ONLY PERMISSION_REQUIRED }
+enum SupportStatus { OPEN RESOLVED }
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  passwordHash  String?
+  role          Role     @default(CUSTOMER)
+  language      String   @default("en")
+  currency      String   @default("USD")
+  consentAt     DateTime?
+  createdAt     DateTime @default(now())
+  trips         Trip[]
+  conversations Conversation[]
+  bookings      Booking[]
+  vendor        Vendor?
+  notifications Notification[]
+  supportRequests SupportRequest[]
+}
+
+model Destination {
+  id          String @id @default(cuid())
+  name        String
+  state       String
+  lat         Float?
+  lng         Float?
+  bestMonths  String?
+  summary     String?
+  festivals   Festival[]
+}
+
+model Festival {
+  id            String   @id @default(cuid())
+  name          String
+  state         String
+  destinationId String?
+  destination   Destination? @relation(fields: [destinationId], references: [id])
+  startDate     DateTime
+  endDate       DateTime
+  certainty     DateCertainty
+  access        Access   @default(PUBLIC)
+  category      String?
+  significance  String?
+  sourceUrl     String?
+}
+
+model Vendor {
+  id          String @id @default(cuid())
+  userId      String @unique
+  user        User   @relation(fields: [userId], references: [id])
+  type        VendorType
+  displayName String
+  location    String?
+  status      VerificationStatus @default(PENDING)
+  commissionPct Decimal @default(10)
+  rejectionReason String?
+  verifiedAt  DateTime?
+  createdAt   DateTime @default(now())
+  listings    Listing[]
+}
+
+model Listing {
+  id        String @id @default(cuid())
+  vendorId  String
+  vendor    Vendor @relation(fields: [vendorId], references: [id])
+  kind      ListingKind @default(CRAFT)
+  title     String
+  description String?
+  priceMinor Int
+  currency  String @default("INR")
+  location  String?
+  destinationSlug String?
+  reviewStatus VerificationStatus @default(PENDING)
+  active    Boolean @default(false)
+  createdAt DateTime @default(now())
+  bookings  Booking[]
+}
+
+model Trip {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id])
+  title     String
+  requirements Json
+  itinerary Json?
+  budgetMinor Int?
+  currency  String @default("USD")
+  createdAt DateTime @default(now())
+  bookings  Booking[]
+}
+
+model Booking {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id])
+  tripId    String?
+  trip      Trip?  @relation(fields: [tripId], references: [id])
+  listingId String?
+  listing   Listing? @relation(fields: [listingId], references: [id])
+  kind      String
+  provider  String
+  providerRef String?
+  status    BookingStatus @default(DRAFT)
+  amountMinor Int?
+  currency  String @default("USD")
+  notes     String?
+  sharedWithVendorAt DateTime?
+  userApprovedAt DateTime?
+  createdAt DateTime @default(now())
+}
+
+model Conversation {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id])
+  tripId    String?
+  messages  Json
+  updatedAt DateTime @updatedAt
+}
+
+model AiActionLog {
+  id        String @id @default(cuid())
+  userId    String?
+  agent     String
+  action    String
+  input     Json?
+  output    Json?
+  error     String?
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id])
+  type      String
+  title     String
+  body      String
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+}
+
+model SupportRequest {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id])
+  category  String
+  subject   String
+  message   String
+  status    SupportStatus @default(OPEN)
+  createdAt DateTime @default(now())
+  resolvedAt DateTime?
+}
+
+model AuditLog {
+  id        String @id @default(cuid())
+  actorId   String?
+  action    String
+  target    String?
+  detail    Json?
+  createdAt DateTime @default(now())
+}
