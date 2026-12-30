@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find your West Bengal destination and check its seasonal travel windows with Akankha.">
+  <title>Discover West Bengal | Akankha</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script src="js/site-nav.js" defer></script>
+  <script src="js/location-discovery.js" defer></script>
+  <script src="js/ui-interactions.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Akankha home">akankha<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html#why-akankha">About Akankha</a>
+      <a href="#places">Places</a>
+      <a class="nav-cta" href="demo.html">Build your trip <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="discovery-intro">
+      <div>
+        <a class="back-link" href="index.html">← Akankha home</a>
+        <p class="eyebrow">Get to know Bengal before you go</p>
+        <h1>Find your kind<br>of <em>Bengal.</em></h1>
+        <p>Browse mountains, mangroves, city streets and the coast. Akankha helps bring locally hosted stays, regional food, crafts and experiences into one well-paced plan.</p>
+        <p class="transfer-promise"><strong>Arrive and return with a plan.</strong> Gateway pickup, transfers through your tour and drop-off at the same agreed station, bus point or airport can be coordinated for travellers from India and abroad. International tickets and visas are not included.</p>
+        <a class="button button-dark" href="#places">Explore places <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside class="season-panel" aria-labelledby="season-heading">
+        <p class="eyebrow">Season guide · updated for today</p>
+        <h2 id="season-heading">When to go</h2>
+        <p class="season-intro">Typical travel windows, not a live availability calendar. Weather and festival dates can shift.</p>
+        <ul id="season-list" class="season-list">
+          <li>Loading seasonal guide…</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="place-finder" id="places">
+      <div class="finder-heading">
+        <div><p class="eyebrow">Choose a starting point</p><h2>What would you like to explore?</h2></div>
+        <label class="search-box">
+          <span>Search places</span>
+          <input id="place-search" type="search" placeholder="Try “tea”, “mangroves” or “crafts”" autocomplete="off">
+        </label>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter places by interest">
+        <button class="filter-chip is-active" type="button" data-filter-category="all" aria-pressed="true">All places</button>
+        <button class="filter-chip" type="button" data-filter-category="city" aria-pressed="false">City</button>
+        <button class="filter-chip" type="button" data-filter-category="hills" aria-pressed="false">Hills</button>
+        <button class="filter-chip" type="button" data-filter-category="nature" aria-pressed="false">Nature</button>
+        <button class="filter-chip" type="button" data-filter-category="coast" aria-pressed="false">Coast</button>
+        <button class="filter-chip" type="button" data-filter-category="culture" aria-pressed="false">Culture</button>
+      </div>
+      <div class="discovery-layout">
+        <div class="place-results">
+          <p id="search-status" class="search-status" role="status" aria-live="polite">Showing all places</p>
+          <div class="place-grid" id="place-grid">
+            <article class="place-card place-kolkata" data-route="kolkata" data-name="Kolkata" data-categories="city culture" data-preview-image="images/kolkata/prateek-saxena-cAfEw5BQ20U-unsplash.jpg" data-preview-alt="A Durga Puja pandal in Kolkata" data-keywords="city food heritage art crafts textiles durga puja bonedi bari river victoria memorial">
+              <span class="place-type">CITY · 2–3 NIGHTS</span><button class="place-expand" type="button" data-destination-expand aria-haspopup="dialog" aria-label="Open a full-screen preview of Kolkata">Explore <span aria-hidden="true">↗</span></button><h3>Kolkata</h3>
+              <p>Neighbourhood food, riverfront, living arts, heritage streets and Durga Puja season.</p>
+              <div class="place-tags"><span>Food walks</span><span>Heritage</span><span>Festivals</span></div>
+              <p class="gateway-note"><strong>Common gateways:</strong> Howrah or Sealdah rail stations, Esplanade buses, or Kolkata airport.</p>
+              <a href="demo.html?route=kolkata">Plan Kolkata <span aria-hidden="true">→</span></a>
+              <a class="place-gallery-link" href="#kolkata-gallery-title">View Kolkata photos <span aria-hidden="true">↓</span></a>
+            </article>
+            <article class="place-card place-darjeeling" data-route="darjeeling" data-name="Darjeeling" data-categories="hills nature" data-preview-image="images/darjeeling/joy-amed-1I07SYGwuys-unsplash.jpg" data-preview-alt="Clouds drifting across the hills above Darjeeling" data-keywords="mountains tea hills trekking hiking paragliding rafting teesta toy train kanchenjunga">
+              <span class="place-type">HILLS · 4–5 NIGHTS</span><button class="place-expand" type="button" data-destination-expand aria-haspopup="dialog" aria-label="Open a full-screen preview of Darjeeling">Explore <span aria-hidden="true">↗</span></button><h3>Darjeeling &amp; tea country</h3>
+              <p>Tea gardens, mountain viewpoints and the Himalayan Railway, with a real transfer day from the plains.</p>
+              <div class="place-tags"><span>Tea</span><span>Trek</span><span>Adventure</span></div>
+              <p class="gateway-note"><strong>Common gateways:</strong> NJP rail station, Bagdogra airport, or Siliguri bus/road links; continue by road to the hills.</p>
+              <a href="demo.html?route=darjeeling">Plan the hills <span aria-hidden="true">→</span></a>
+              <a class="place-gallery-link" href="#darjeeling-gallery-title">View Darjeeling photos <span aria-hidden="true">↓</span></a>
+            </article>
+            <article class="place-card place-dooars" data-route="dooars" data-name="Dooars" data-categories="hills nature" data-preview-image="images/dooars/boudhayan-bardhan-4CIdV3mSGBg-unsplash.jpg" data-preview-alt="A river winding through green Dooars forest beneath cloudy hills" data-keywords="dooars forest river foothills tea gardens birds grasslands jungle jaldapara lataguri nature">
+              <span class="place-type">FOOTHILLS · 3–4 NIGHTS</span><button class="place-expand" type="button" data-destination-expand aria-haspopup="dialog" aria-label="Open a full-screen preview of the Dooars">Explore <span aria-hidden="true">↗</span></button><h3>Dooars</h3>
+              <p>Forest-edge villages, tea gardens and broad river valleys, explored at a locally guided pace.</p>
+              <div class="place-tags"><span>River trails</span><span>Tea country</span><span>Nature</span></div>
+              <p class="gateway-note"><strong>Common gateways:</strong> New Mal Junction, NJP or an agreed Siliguri/Alipurduar arrival point; the final road transfer depends on your forest base.</p>
+              <a href="demo.html?route=dooars">Plan the Dooars <span aria-hidden="true">→</span></a>
+              <a class="place-gallery-link" href="#dooars-gallery-title">View Dooars photos <span aria-hidden="true">↓</span></a>
+            </article>
+            <article class="place-card place-sundarbans" data-route="sundarbans" data-name="Sundarbans" data-categories="nature" data-preview-image="images/sundarbans/Screenshot 2026-12-30 165855.png" data-preview-alt="Two tigers at the edge of a forest pool" data-keywords="mangroves delta boat wildlife village nature tiger forest">
+              <span class="place-type">DELTA · 2–3 NIGHTS</span><button class="place-expand" type="button" data-destination-expand aria-haspopup="dialog" aria-label="Open a full-screen preview of the Sundarbans">Explore <span aria-hidden="true">↗</span></button><h3>Sundarbans</h3>
+              <p>Mangrove channels and village life with a registered local operator. Sightings and routes are never promised.</p>
+              <div class="place-tags"><span>Boat routes</span><span>Nature</span><span>Local hosts</span></div>
+              <p class="gateway-note"><strong>Common gateways:</strong> Often Canning rail station or an agreed Kolkata arrival point, then road/boat transfer to the operator's jetty.</p>
+              <a href="demo.html?route=sundarbans">Plan the delta <span aria-hidden="true">→</span></a>
+              <a class="place-gallery-link" href="#sundarbans-gallery-title">View Sundarbans photos <span aria-hidden="true">↓</span></a>
+            </article>
+            <article class="place-card place-coast" data-route="coast" data-name="Digha and the coast" data-categories="coast nature" data-preview-image="images/digha/asim-mondal-p1FcNjM93QY-unsplash.jpg" data-preview-alt="The sun sets over the sea and wooded shoreline near Digha" data-keywords="sea beach coast seaside seafood shankarpur mandarmani">
+              <span class="place-type">COAST · 2–3 NIGHTS</span><button class="place-expand" type="button" data-destination-expand aria-haspopup="dialog" aria-label="Open a full-screen preview of Digha and the coast">Explore <span aria-hidden="true">↗</span></button><h3>Digha &amp; the coast</h3>
+              <p>A slower seaside break with local seafood and nearby coastal stops.</p>
+              <div class="place-tags"><span>Sea</span><span>Seafood</span><span>Easy pace</span></div>
+              <p class="gateway-note"><strong>Common gateways:</strong> Digha rail station or bus stand; the road/rail connection depends on your origin.</p>
+              <a href="demo.html?route=coast">Plan the coast <span aria-hidden="true">→</span></a>
+              <a class="place-gallery-link" href="#digha-gallery-title">View Digha photos <span aria-hidden="true">↓</span></a>
+            </article>
+            <article class="place-card place-santiniketan" data-route="santiniketan" data-name="Santiniketan" data-categories="culture" data-keywords="bolpur poush mela baul crafts art textiles university culture fair">
+              <span class="place-type">CULTURE · 2–3 NIGHTS</span><button class="place-expand" type="button" data-destination-expand aria-haspopup="dialog" aria-label="Open a full-screen preview of Santiniketan">Explore <span aria-hidden="true">↗</span></button><h3>Santiniketan</h3>
+              <p>Art, music and craft traditions around Bolpur, with the seasonal Poush Mela period subject to its published schedule.</p>
+              <div class="place-tags"><span>Crafts</span><span>Music</span><span>Seasonal fair</span></div>
+              <p class="gateway-note"><strong>Common gateways:</strong> Bolpur Shantiniketan rail station or an agreed Bolpur bus/road arrival point.</p>
+              <a href="demo.html?route=santiniketan">Plan Santiniketan <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="place-card place-circuit" data-route="circuit" data-name="Bengal sampler" data-categories="city hills nature" data-keywords="multi-region circuit kolkata darjeeling sundarbans mountains city delta">
+              <span class="place-type">MULTI-REGION · 10–12 NIGHTS</span><button class="place-expand" type="button" data-destination-expand aria-haspopup="dialog" aria-label="Open a full-screen preview of the Bengal sampler">Explore <span aria-hidden="true">↗</span></button><h3>A Bengal sampler</h3>
+              <p>Connect Kolkata, Darjeeling and the Sundarbans with proper transfer time between each region.</p>
+              <div class="place-tags"><span>City</span><span>Hills</span><span>Delta</span></div>
+              <p class="gateway-note"><strong>Common gateways:</strong> Agree one Kolkata start/end point; rail, air, road and boat connections are planned between regions.</p>
+              <a href="demo.html?route=circuit">Plan the circuit <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+          <dialog class="destination-dialog" id="destination-dialog" aria-labelledby="destination-dialog-title">
+            <div class="destination-dialog-layout">
+              <div class="destination-dialog-media" id="destination-dialog-media">
+                <img id="destination-dialog-image" alt="" hidden>
+                <span class="destination-dialog-label" id="destination-dialog-label"></span>
+              </div>
+              <div class="destination-dialog-copy">
+                <button class="destination-dialog-close" type="button" aria-label="Close destination preview">×</button>
+                <p class="eyebrow">A place worth taking your time</p>
+                <h2 id="destination-dialog-title"></h2>
+                <p id="destination-dialog-description"></p>
+                <p class="destination-dialog-note">A visual preview, not a live booking. Routes, stays and seasonal experiences are confirmed with you before planning.</p>
+                <div class="destination-dialog-actions">
+                  <a class="button button-dark" id="destination-dialog-plan" data-magnetic href="demo.html">Plan this trip <span aria-hidden="true">→</span></a>
+                  <a class="text-link" id="destination-dialog-gallery" href="#places">See photos <span aria-hidden="true">↓</span></a>
+                </div>
+              </div>
+            </div>
+          </dialog>
+          <p class="no-results" id="no-results" hidden>No places match that search. Try a region or experience such as “hills”, “food” or “crafts”.</p>
+        </div>
+        <aside class="upcoming-panel" aria-labelledby="upcoming-heading">
+          <p class="eyebrow">Plan around the calendar</p>
+          <h2 id="upcoming-heading">Coming into season</h2>
+          <p class="season-intro">The next typical high-interest windows for each place.</p>
+          <ul id="upcoming-list" class="upcoming-list">
+            <li>Loading upcoming travel windows…</li>
+          </ul>
+          <p class="fine-print">These are recurring seasonal patterns, not confirmed event dates or hotel availability. Check the trip planner for date-matched cultural experiences.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="kolkata-gallery" aria-labelledby="kolkata-gallery-title">
+      <div class="gallery-heading">
+        <div><p class="eyebrow">Kolkata &amp; Durga Puja, in pictures</p><h2 id="kolkata-gallery-title">A city of craft, ritual and river light</h2></div>
+        <p>See idol-making, public Puja pandals, historic landmarks, trams and the Hooghly. Festival dates and public routes vary; plan ahead for crowds and access.</p>
+      </div>
+      <div class="kolkata-photo-grid">
+        <figure><img src="images/kolkata/Screenshot 2026-12-30 164942.png" alt="An artisan adds the finishing details to a Durga idol before Puja" loading="lazy" decoding="async"><figcaption>Idol-making before Puja</figcaption></figure>
+        <figure><img src="images/kolkata/Screenshot 2026-12-30 164606.png" alt="Artists carefully paint the face of a Durga idol" loading="lazy" decoding="async"><figcaption>The goddess takes shape</figcaption></figure>
+        <figure><img src="images/kolkata/siddharth-vyas-Ew9jmNs_PeE-unsplash.jpg" alt="A warmly lit Durga idol dressed in traditional ornaments" loading="lazy" decoding="async"><figcaption>A glowing Puja pandal <small>Photo: Siddharth Vyas</small></figcaption></figure>
+        <figure><img src="images/kolkata/prateek-saxena-cAfEw5BQ20U-unsplash.jpg" alt="An elaborate Durga Puja pandal with the goddess and her family idols" loading="lazy" decoding="async"><figcaption>Pandal artistry <small>Photo: Prateek Saxena</small></figcaption></figure>
+        <figure><img src="images/kolkata/souvik-laha-bFFwCv_EtHs-unsplash.jpg" alt="A close view of Durga's face framed by gold-toned decorations" loading="lazy" decoding="async"><figcaption>A face framed in gold <small>Photo: Souvik Laha</small></figcaption></figure>
+        <figure><img src="images/kolkata/tanuj-adhikary-B3Knp6y8q4M-unsplash.jpg" alt="A Durga idol surrounded by elaborate golden decorations" loading="lazy" decoding="async"><figcaption>Golden details of Puja <small>Photo: Tanuj Adhikary</small></figcaption></figure>
+        <figure><img src="images/kolkata/martin-jernberg-nE2gf1scItI-unsplash.jpg" alt="The Victoria Memorial reflected in water beneath a pink evening sky" loading="lazy" decoding="async"><figcaption>Victoria Memorial at dusk <small>Photo: Martin Jernberg</small></figcaption></figure>
+        <figure><img src="images/kolkata/sauvik-bose-2VHTAW_p2UM-unsplash.jpg" alt="A cable-stayed bridge over the Hooghly illuminated against the night sky" loading="lazy" decoding="async"><figcaption>A river crossing after dark <small>Photo: Sauvik Bose</small></figcaption></figure>
+        <figure><img src="images/kolkata/subhadip-kanjilal-0hgKC_v1aAY-unsplash.jpg" alt="A tall clock tower rises above busy central Kolkata streets" loading="lazy" decoding="async"><figcaption>A landmark above the streets <small>Photo: Subhadip Kanjilal</small></figcaption></figure>
+        <figure><img src="images/kolkata/suprabhat-mondal-5-eNnQ4fEvk-unsplash.jpg" alt="Howrah Bridge crossing the Hooghly River beneath an evening sky" loading="lazy" decoding="async"><figcaption>Across the river <small>Photo: Suprabhat Mondal</small></figcaption></figure>
+        <figure><img src="images/kolkata/alan-Rw1mRIaujQY-unsplash.jpg" alt="A Kolkata tram moves along tracks beneath overhead wires" loading="lazy" decoding="async"><figcaption>A tram through the city <small>Photo: Alan</small></figcaption></figure>
+        <figure><img src="images/kolkata/akash-dey-HjIevU6VvQw-unsplash.jpg" alt="A yellow taxi and pedestrians pass historic buildings in Kolkata" loading="lazy" decoding="async"><figcaption>Everyday Kolkata <small>Photo: Akash Dey</small></figcaption></figure>
+        <figure><img src="images/kolkata/akhil-n-IWLT7iCZEsA-unsplash.jpg" alt="Howrah Bridge and its lights reflected on the river at night" loading="lazy" decoding="async"><figcaption>Bridge lights at night <small>Photo: Akhil N</small></figcaption></figure>
+        <figure><img src="images/kolkata/ravi-singh-7i7NgMk7dCs-unsplash.jpg" alt="Howrah Bridge glowing gold above the Hooghly River after dark" loading="lazy" decoding="async"><figcaption>Howrah Bridge in gold <small>Photo: Ravi Singh</small></figcaption></figure>
+        <figure><img src="images/kolkata/dibakar-roy-vTqkI-ccl8Y-unsplash.jpg" alt="A colourful street festival with music and dancing in Kolkata" loading="lazy" decoding="async"><figcaption>Festival colours in the city <small>Photo: Dibakar Roy</small></figcaption></figure>
+        <figure><img src="images/kolkata/abhisek-paul-agsqBX6OUqY-unsplash.jpg" alt="Victoria Memorial and its broad lawns under a blue sky" loading="lazy" decoding="async"><figcaption>Victoria Memorial in daylight <small>Photo: Abhisek Paul</small></figcaption></figure>
+        <figure><img src="images/kolkata/sourav-satapathy-er41sXd_TAI-unsplash.jpg" alt="Victoria Memorial and gardens reflected in the surrounding water" loading="lazy" decoding="async"><figcaption>The memorial and its gardens <small>Photo: Sourav Satapathy</small></figcaption></figure>
+        <figure><img src="images/kolkata/dibakar-roy-DEFpU4bcft0-unsplash.jpg" alt="A lively, colourful festival procession fills a Kolkata street" loading="lazy" decoding="async"><figcaption>A festival procession <small>Photo: Dibakar Roy</small></figcaption></figure>
+        <figure><img src="images/kolkata/abhishek-chakraborty-d2eVURGcqjc-unsplash.jpg" alt="A cable-stayed bridge and boats on the Hooghly River at dusk" loading="lazy" decoding="async"><figcaption>Evening on the Hooghly <small>Photo: Abhishek Chakraborty</small></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="digha-gallery" aria-labelledby="digha-gallery-title">
+      <div class="gallery-heading">
+        <div><p class="eyebrow">Digha &amp; the coast, in pictures</p><h2 id="digha-gallery-title">Sea air, shorelines &amp; sunsets</h2></div>
+        <p>A glimpse of Digha's beaches, fishing boats and coastal landmarks. Tides, weather and beach conditions vary; these photos do not indicate current conditions.</p>
+      </div>
+      <div class="digha-photo-grid">
+        <figure><img src="images/digha/sayan-majhi-Oc72OSmOucE-unsplash.jpg" alt="Waves meet a rocky shoreline beneath bright clouds" loading="lazy" decoding="async"><figcaption>Along the rocky shore <small>Photo: Sayan Majhi</small></figcaption></figure>
+        <figure><img src="images/digha/sudeshna-sahoo-II2zd-7Rnmw-unsplash.jpg" alt="Visitors wade in the surf at a busy beach" loading="lazy" decoding="async"><figcaption>A busy beach day <small>Photo: Sudeshna Sahoo</small></figcaption></figure>
+        <figure><img src="images/digha/asim-mondal-p1FcNjM93QY-unsplash.jpg" alt="Sunset over the sea and a tree-lined shoreline" loading="lazy" decoding="async"><figcaption>Sunset on the coast <small>Photo: Asim Mondal</small></figcaption></figure>
+        <figure><img src="images/digha/debarghya-meikap-_Wca1E-pBSA-unsplash.jpg" alt="A cluster of orange-pink flowers among green leaves" loading="lazy" decoding="async"><figcaption>Coastal garden blooms <small>Photo: Debarghya Meikap</small></figcaption></figure>
+        <figure><img src="images/digha/debarghya-meikap-7jmteO3a5mo-unsplash.jpg" alt="A beachside snack cart and umbrellas beside the water" loading="lazy" decoding="async"><figcaption>Beachfront refreshments <small>Photo: Debarghya Meikap</small></figcaption></figure>
+        <figure><img src="images/digha/joel-abraham-manoj-r8H4aoEh_UM-unsplash.jpg" alt="A white egret stands among rocks beside a tidal pool" loading="lazy" decoding="async"><figcaption>Birdlife by the rocks <small>Photo: Joel Abraham Manoj</small></figcaption></figure>
+        <figure><img src="images/digha/phantom-68y9iITN_rM-unsplash.jpg" alt="A sculptural fountain landmark in a town square" loading="lazy" decoding="async"><figcaption>A town landmark <small>Photo: Phantom</small></figcaption></figure>
+        <figure><img src="images/digha/sayan-bhaskar-vub2RQeTMAg-unsplash.jpg" alt="Dark clouds gather over turquoise water and a rocky breakwater" loading="lazy" decoding="async"><figcaption>Weather over the water <small>Photo: Sayan Bhaskar</small></figcaption></figure>
+        <figure><img src="images/digha/shibam-pal-OCVl2MHaElM-unsplash.jpg" alt="A large green sculpture rises above a landscaped town square" loading="lazy" decoding="async"><figcaption>A striking coastal sculpture <small>Photo: Shibam Pal</small></figcaption></figure>
+        <figure><img src="images/digha/sukanya-ghosh-J0t6KUzDO_o-unsplash.jpg" alt="A small wave curls onto a quiet sandy shore" loading="lazy" decoding="async"><figcaption>Wave on the sand <small>Photo: Sukanya Ghosh</small></figcaption></figure>
+        <figure><img src="images/digha/Screenshot 2026-12-30 171740.png" alt="Fishing boats rest on shallow water beneath an orange sunset" loading="lazy" decoding="async"><figcaption>Boats at sunset</figcaption></figure>
+        <figure><img src="images/digha/Screenshot 2026-12-30 171722.png" alt="Boats sit on tidal flats in golden evening light" loading="lazy" decoding="async"><figcaption>Evening on the tidal flats</figcaption></figure>
+        <figure><img src="images/digha/debarghya-meikap-JOjNbLPrq3k-unsplash.jpg" alt="Fishing boats pulled ashore along a rocky coast" loading="lazy" decoding="async"><figcaption>Boats by the shore <small>Photo: Debarghya Meikap</small></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sundarbans-gallery" aria-labelledby="sundarbans-gallery-title">
+      <div class="gallery-heading">
+        <div><p class="eyebrow">Sundarbans, in pictures</p><h2 id="sundarbans-gallery-title">Mangrove waterways &amp; forest life</h2></div>
+        <p>See creeks, forest edges and wildlife in this remarkable delta. Images are glimpses only: sightings, permits, boat routes and conditions must never be assumed.</p>
+      </div>
+      <div class="sundarbans-photo-grid">
+        <figure><img src="images/sundarbans/Screenshot 2026-12-30 165924.png" alt="A tiger wades through a shallow forest channel" loading="lazy" decoding="async"><figcaption>A tiger in the water</figcaption></figure>
+        <figure><img src="images/sundarbans/Screenshot 2026-12-30 165855.png" alt="Two tigers pause at the edge of a forest pool" loading="lazy" decoding="async"><figcaption>At the water's edge</figcaption></figure>
+        <figure><img src="images/sundarbans/vishwasa-navada-k-EK9u6IyUldw-unsplash.jpg" alt="A calm tidal creek bordered by green mangrove trees" loading="lazy" decoding="async"><figcaption>Channels through the mangroves <small>Photo: Vishwasa Navada K</small></figcaption></figure>
+        <figure><img src="images/sundarbans/ashraful-islam--Q601r_xlfQ-unsplash.jpg" alt="A tree and grasses at the edge of a tidal creek" loading="lazy" decoding="async"><figcaption>Forest at the water's edge <small>Photo: Ashraful Islam</small></figcaption></figure>
+        <figure><img src="images/sundarbans/timothy-k-1CiE1x4dHIY-unsplash.jpg" alt="Mangrove trees reflected in dark water" loading="lazy" decoding="async"><figcaption>Roots reflected in the creek <small>Photo: Timothy K</small></figcaption></figure>
+        <figure><img src="images/sundarbans/rashedul-islam-hridoy-bJ8UN0MxCL4-unsplash.jpg" alt="A monkey sits among leafy branches" loading="lazy" decoding="async"><figcaption>Life in the canopy <small>Photo: Rashedul Islam Hridoy</small></figcaption></figure>
+        <figure><img src="images/sundarbans/ashique-anan-abir-qxCJBvblVTU-unsplash.jpg" alt="Pink water lilies bloom among floating leaves" loading="lazy" decoding="async"><figcaption>Water lilies <small>Photo: Ashique Anan Abir</small></figcaption></figure>
+        <figure><img src="images/sundarbans/sabbir-rahaman-PAxuttF3BvQ-unsplash.jpg" alt="A shaded path winds through dense forest" loading="lazy" decoding="async"><figcaption>Into the forest <small>Photo: Sabbir Rahaman</small></figcaption></figure>
+        <figure><img src="images/sundarbans/mamun-srizon-v6A4nXxqkFo-unsplash.jpg" alt="A spotted deer stands in a forest clearing" loading="lazy" decoding="async"><figcaption>A deer in the forest <small>Photo: Mamun Srizon</small></figcaption></figure>
+        <figure><img src="images/sundarbans/ajoy-das-9KVAGieMBng-unsplash.jpg" alt="A narrow creek winds between muddy mangrove banks" loading="lazy" decoding="async"><figcaption>A quiet tidal creek <small>Photo: Ajoy Das</small></figcaption></figure>
+        <figure><img src="images/sundarbans/unkknown-traveller-l2-gRPhph60-unsplash.jpg" alt="Sunset glows above a creek between dark mangrove banks" loading="lazy" decoding="async"><figcaption>Sunset over the delta <small>Photo: Unknown Traveller</small></figcaption></figure>
+        <figure><img src="images/sundarbans/mamun-srizon-mNVk2uupXs0-unsplash.jpg" alt="A spotted deer stands among sunlit forest trees" loading="lazy" decoding="async"><figcaption>Deer in the morning light <small>Photo: Mamun Srizon</small></figcaption></figure>
+        <figure><img src="images/sundarbans/maitheli-maitra-nZ2cEh8Qzcg-unsplash.jpg" alt="Mangrove trees rise from the tidal water" loading="lazy" decoding="async"><figcaption>Mangrove forest <small>Photo: Maitheli Maitra</small></figcaption></figure>
+        <figure><img src="images/sundarbans/ashique-anan-abir-saEnr4oJ950-unsplash.jpg" alt="A group of spotted deer gathers in a woodland clearing" loading="lazy" decoding="async"><figcaption>Deer among the trees <small>Photo: Ashique Anan Abir</small></figcaption></figure>
+        <figure><img src="images/sundarbans/mamun-srizon-qay3lNDSHzc-unsplash.jpg" alt="Early sunlight falls across a forest creek" loading="lazy" decoding="async"><figcaption>First light on the creek <small>Photo: Mamun Srizon</small></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="dooars-gallery" aria-labelledby="dooars-gallery-title">
+      <div class="gallery-heading">
+        <div><p class="eyebrow">Dooars, in pictures</p><h2 id="dooars-gallery-title">Rivers, forests &amp; foothills</h2></div>
+        <p>A slower look at the Dooars landscape. Forest access, guided activities, permits and wildlife sightings depend on current local conditions; sightings are never guaranteed.</p>
+      </div>
+      <div class="dooars-photo-grid">
+        <figure><img src="images/dooars/boudhayan-bardhan-0RkaELNyL1g-unsplash.jpg" alt="Birds fly across a dramatic blue-and-gold cloudscape" loading="lazy" decoding="async"><figcaption>Birds beneath the clouds <small>Photo: Boudhayan Bardhan</small></figcaption></figure>
+        <figure><img src="images/dooars/boudhayan-bardhan-4CIdV3mSGBg-unsplash.jpg" alt="A river winds through green Dooars forest beneath cloudy hills" loading="lazy" decoding="async"><figcaption>River country <small>Photo: Boudhayan Bardhan</small></figcaption></figure>
+        <figure><img src="images/dooars/boudhayan-bardhan-90A9jniE3Yk-unsplash.jpg" alt="Sunlight falls across a Dooars forest" loading="lazy" decoding="async"><figcaption>Light through the forest <small>Photo: Boudhayan Bardhan</small></figcaption></figure>
+        <figure><img src="images/dooars/boudhayan-bardhan-FtZiI4otKfU-unsplash.jpg" alt="People gather beside a waterside path in a monochrome Dooars landscape" loading="lazy" decoding="async"><figcaption>Along the riverbank <small>Photo: Boudhayan Bardhan</small></figcaption></figure>
+        <figure><img src="images/dooars/boudhayan-bardhan-jUjRe4aDWHM-unsplash.jpg" alt="Cattle graze on open grassland beneath cloud-covered foothills in the Dooars" loading="lazy" decoding="async"><figcaption>Pasture below the hills <small>Photo: Boudhayan Bardhan</small></figcaption></figure>
+        <figure><img src="images/dooars/boudhayan-bardhan-KCFQnbkv77k-unsplash.jpg" alt="Raindrops bead on a broad green leaf" loading="lazy" decoding="async"><figcaption>After the rain <small>Photo: Boudhayan Bardhan</small></figcaption></figure>
+        <figure><img src="images/dooars/boudhayan-bardhan-mtM_wMeNYUA-unsplash.jpg" alt="A hairy caterpillar rests on a green branch" loading="lazy" decoding="async"><figcaption>Small forest life <small>Photo: Boudhayan Bardhan</small></figcaption></figure>
+        <figure><img src="images/dooars/boudhayan-bardhan-nLdRin9_Ht4-unsplash.jpg" alt="A broad river beneath blue foothills in the Dooars" loading="lazy" decoding="async"><figcaption>River beneath the blue hills <small>Photo: Boudhayan Bardhan</small></figcaption></figure>
+        <figure><img src="images/dooars/boudhayan-bardhan-SaAU1I6q6v4-unsplash.jpg" alt="Green riverbank with the Dooars foothills beyond" loading="lazy" decoding="async"><figcaption>Foothills beside the river <small>Photo: Boudhayan Bardhan</small></figcaption></figure>
+        <figure><img src="images/dooars/boudhayan-bardhan-vgxqurjPZUE-unsplash.jpg" alt="A wooden boat rests on a sandy riverside bank in the Dooars" loading="lazy" decoding="async"><figcaption>By the riverbank <small>Photo: Boudhayan Bardhan</small></figcaption></figure>
+        <figure><img src="images/dooars/boudhayan-bardhan-wulpLo7McHU-unsplash.jpg" alt="A forest road in the Dooars at sunset" loading="lazy" decoding="async"><figcaption>Evening along the forest road <small>Photo: Boudhayan Bardhan</small></figcaption></figure>
+        <figure><img src="images/dooars/boudhayan-bardhan-xABa7ibvH70-unsplash.jpg" alt="Trees and clouds reflect across a shallow, grassy wetland" loading="lazy" decoding="async"><figcaption>Wetland reflections <small>Photo: Boudhayan Bardhan</small></figcaption></figure>
+        <figure><img src="images/dooars/boudhayan-bardhan-ZCLkyAVXCMU-unsplash.jpg" alt="Several covered boats are moored along a riverbank" loading="lazy" decoding="async"><figcaption>Boats on the river <small>Photo: Boudhayan Bardhan</small></figcaption></figure>
+        <figure><img src="images/dooars/solees-time-_siiKrG8gOE-unsplash.jpg" alt="A quiet road runs beneath trees in a misty forest" loading="lazy" decoding="async"><figcaption>Take the slower road <small>Photo: Solees Time</small></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="darjeeling-gallery" aria-labelledby="darjeeling-gallery-title">
+      <div class="gallery-heading">
+        <div><p class="eyebrow">Darjeeling, in pictures</p><h2 id="darjeeling-gallery-title">More than a mountain view</h2></div>
+        <p>A glimpse of Darjeeling's town, tea country, forests and mountain life.</p>
+      </div>
+      <div class="darjeeling-photo-grid">
+        <figure><img src="images/darjeeling/soumik-ghosh-Jwf60oRGLXA-unsplash.jpg" alt="Darjeeling clock tower silhouetted against a warm sunset" loading="lazy" decoding="async"><figcaption>Town at dusk <small>Photo: Soumik Ghosh</small></figcaption></figure>
+        <figure><img src="images/darjeeling/avinash-bharti-YW384QbsYV4-unsplash.jpg" alt="Sunlight filtering through a misty forest of tall trees" loading="lazy" decoding="async"><figcaption>Misty forest paths <small>Photo: Avinash Bharti</small></figcaption></figure>
+        <figure><img src="images/darjeeling/noor-sharma-iafT6mRCAnE-unsplash.jpg" alt="White Peace Pagoda framed by trees in Darjeeling" loading="lazy" decoding="async"><figcaption>Peace Pagoda <small>Photo: Noor Sharma</small></figcaption></figure>
+        <figure><img src="images/darjeeling/akash-dey-pADmsQz_0_0-unsplash.jpg" alt="Colourful prayer flags among misty Himalayan forest trees" loading="lazy" decoding="async"><figcaption>Prayer flags in the hills <small>Photo: Akash Dey</small></figcaption></figure>
+        <figure><img src="images/darjeeling/daniel-dara-Iy8uii6gwTk-unsplash.jpg" alt="Tea and mountain scenery from a Darjeeling hillside terrace" loading="lazy" decoding="async"><figcaption>A cup with a view <small>Photo: Daniel Dara</small></figcaption></figure>
+        <figure><img src="images/darjeeling/claire-kelly-Gkt9LbAU54Y-unsplash.jpg" alt="Snow-covered Himalayan peaks seen through nearby tree branches" loading="lazy" decoding="async"><figcaption>Peaks through the trees <small>Photo: Claire Kelly</small></figcaption></figure>
+        <figure><img src="images/darjeeling/arvind-telkar-yCxZlLqb1yk-unsplash.jpg" alt="Himalayan mountain range glowing in the light of sunrise" loading="lazy" decoding="async"><figcaption>First light on the range <small>Photo: Arvind Telkar</small></figcaption></figure>
+        <figure><img src="images/darjeeling/kabita-darlami-0dG36lpLKiU-unsplash.jpg" alt="A Darjeeling Himalayan Railway steam train on its mountain track" loading="lazy" decoding="async"><figcaption>The little mountain railway <small>Photo: Kabita Darlami</small></figcaption></figure>
+        <figure><img src="images/darjeeling/aashh-subba-rQmMDWPFUUo-unsplash.jpg" alt="Hillside homes beneath a range of high Himalayan peaks" loading="lazy" decoding="async"><figcaption>Town beneath the peaks <small>Photo: Aashh Subba</small></figcaption></figure>
+        <figure><img src="images/darjeeling/omaair-sk-0XG9U9REcxM-unsplash.jpg" alt="Darjeeling rooftops and distant snowy peaks at sunset" loading="lazy" decoding="async"><figcaption>Evening over Darjeeling <small>Photo: Omaair Sk</small></figcaption></figure>
+        <figure><img src="images/darjeeling/joy-amed-1I07SYGwuys-unsplash.jpg" alt="Green hillside and low clouds around Darjeeling" loading="lazy" decoding="async"><figcaption>Clouds over the hills <small>Photo: Joy Amed</small></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="planning-note">
+      <p class="eyebrow">A thoughtful trip takes time</p>
+      <h2>Different landscapes need different days.</h2>
+      <p>Darjeeling, the Sundarbans and the coast are not quick hops from one another. We coordinate pickup at the nearest practical agreed train, bus or airport gateway, plan transfers between tour stops, then return you to that same point. Tell us your origin—even if you are travelling internationally—and we’ll confirm a workable gateway, route, provider and cost before booking.</p>
+      <a class="button button-dark" href="demo.html">Create your trip, step by step <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="wordmark" href="index.html">akankha<span>.</span></a><p>Thoughtful journeys, grounded in place.</p><a href="demo.html">Build your trip</a><small>Seasonal windows are indicative. Activities, hosts, permits and properties must be confirmed before booking.</small></footer>
+</body>
+</html>

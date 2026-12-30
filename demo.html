@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a thoughtful, multi-day West Bengal trip with Akankha.">
+  <title>Build your trip | Akankha</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/demo.css">
+  <script src="js/site-nav.js" defer></script>
+  <script src="js/trip-wizard.js" defer></script>
+  <script src="js/ui-interactions.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Akankha home">akankha<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">About</a>
+      <a href="home.html#places">Find places</a>
+      <a class="nav-cta" href="#trip-builder">Build your trip <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wizard-intro">
+      <a class="back-link" href="home.html">← Back to places</a>
+      <p class="eyebrow">Your West Bengal trip · step by step</p>
+      <h1>Build a trip that<br><em>feels like yours.</em></h1>
+      <p>Meals from the place are part of every package. Choose your region, stay, interests and any seasonal occasions to explore.</p>
+      <p class="demo-disclaimer">Prototype only. No live seat checks, ID uploads, SMS verification, bookings or payments are connected.</p>
+    </section>
+
+    <section class="wizard-shell" id="trip-builder">
+      <div class="wizard-layout">
+        <aside class="wizard-sidebar" aria-label="Trip planner options">
+          <p class="eyebrow">Your trip options</p>
+          <ol class="wizard-nav" aria-label="Trip planner sections">
+            <li><button class="wizard-nav-button is-current" type="button" data-step="0" aria-current="step"><span>01</span><span><strong>Route &amp; arrival</strong><small>Places, dates, pickup and travellers</small></span></button></li>
+            <li><button class="wizard-nav-button" type="button" data-step="1"><span>02</span><span><strong>Stay &amp; pace</strong><small>Standard or premium, trip length and sightseeing</small></span></button></li>
+            <li><button class="wizard-nav-button" type="button" data-step="2"><span>03</span><span><strong>Food &amp; culture</strong><small>Included meals, dietary needs, crafts and clothing</small></span></button></li>
+            <li><button class="wizard-nav-button" type="button" data-step="3"><span>04</span><span><strong>Events &amp; activities</strong><small>Seasonal occasions, adventures and photographer</small></span></button></li>
+            <li><button class="wizard-nav-button" type="button" data-step="4"><span>05</span><span><strong>Travellers &amp; ID</strong><small>Names, ages and secure verification plan</small></span></button></li>
+            <li><button class="wizard-nav-button" type="button" data-step="5"><span>06</span><span><strong>Contact &amp; preview</strong><small>Phone contact and trip summary</small></span></button></li>
+          </ol>
+          <p class="wizard-sidebar-note">Select any section to review or change your choices.</p>
+        </aside>
+
+        <div class="wizard-main">
+          <div class="wizard-heading">
+            <div>
+              <p class="eyebrow">A few clear choices, not one long form</p>
+              <h2>Plan your journey</h2>
+            </div>
+            <p id="wizard-status" role="status" aria-live="polite">Step 1 of 6 · Route &amp; arrival</p>
+          </div>
+
+          <form id="trip-wizard" class="trip-wizard" novalidate>
+        <fieldset class="wizard-step" data-step="1" aria-labelledby="step-route">
+          <legend id="step-route" tabindex="-1"><span>01</span> Where and when?</legend>
+          <p class="step-intro">Choose one starting region. Pickup and drop-off coordination is available for travellers from India and abroad: we plan pickup at the nearest practical rail, bus or airport gateway, transfers through the tour and return to the same agreed point.</p>
+          <div class="form-grid">
+            <label class="field-wide">Choose your route
+              <select name="route" id="route" required>
+                <option value="">Choose a place</option>
+                <option value="kolkata" data-base-nights="2" data-duration="2–3 nights">Kolkata · city, food and heritage · 2–3 nights</option>
+                <option value="darjeeling" data-base-nights="4" data-duration="4–5 nights">Darjeeling &amp; tea country · 4–5 nights</option>
+                <option value="dooars" data-base-nights="3" data-duration="3–4 nights">Dooars · rivers, forests and foothills · 3–4 nights</option>
+                <option value="sundarbans" data-base-nights="2" data-duration="2–3 nights">Sundarbans · mangroves and waterways · 2–3 nights</option>
+                <option value="coast" data-base-nights="2" data-duration="2–3 nights">Digha &amp; the coast · 2–3 nights</option>
+                <option value="santiniketan" data-base-nights="2" data-duration="2–3 nights">Santiniketan · art and craft · 2–3 nights</option>
+                <option value="circuit" data-base-nights="10" data-duration="10–12 nights">Kolkata + Darjeeling + Sundarbans · 10–12 nights</option>
+              </select>
+            </label>
+            <label class="date-field">Expected arrival date
+              <input type="date" name="date" id="travel-date" required>
+              <small id="date-guidance" aria-live="polite">Choose your arrival date to check seasonal suggestions.</small>
+            </label>
+            <label class="date-field">Expected departure date
+              <input type="date" name="departureDate" id="departure-date" required>
+              <small id="departure-guidance">Choose a departure date after arrival to confirm your trip dates.</small>
+            </label>
+            <div class="date-range-indicator field-wide" id="date-range-indicator" role="status" aria-live="polite">
+              <div class="range-date"><span>Arrival</span><strong id="date-range-start">Choose a date</strong></div>
+              <div class="date-range-track" aria-hidden="true"><i></i></div>
+              <div class="range-date range-date-end"><span>Departure</span><strong id="date-range-end">Choose a date</strong></div>
+            </div>
+            <div class="traveller-field">
+              <span class="field-label" id="travellers-label">Number of travellers</span>
+              <button class="guest-picker" id="guest-picker-open" type="button" aria-haspopup="dialog" aria-controls="guest-sheet" aria-expanded="false" aria-labelledby="travellers-label traveller-summary">
+                <strong id="traveller-summary">2 travellers</strong><span>Adjust group <span aria-hidden="true">→</span></span>
+              </button>
+              <dialog class="guest-sheet" id="guest-sheet" aria-labelledby="guest-sheet-title">
+                <div class="guest-sheet-content">
+                  <div class="guest-sheet-heading"><div><p class="eyebrow">Your travel party</p><h3 id="guest-sheet-title">How many are coming?</h3></div><button class="guest-sheet-close" id="guest-sheet-close" type="button" aria-label="Close traveller selector">×</button></div>
+                  <p class="form-help">Set the group size for this trip, from 1 to 30 travellers.</p>
+                  <label for="travellers">Number of travellers</label>
+                  <div class="traveller-counter" role="group" aria-label="Number of travellers">
+                    <button type="button" data-count-change="-1" aria-label="Remove one traveller">−</button>
+                    <input type="number" name="travellers" id="travellers" min="1" max="30" value="2" required>
+                    <button type="button" data-count-change="1" aria-label="Add one traveller">+</button>
+                  </div>
+                  <button class="button button-dark guest-sheet-done" id="guest-sheet-done" type="button">Done <span aria-hidden="true">✓</span></button>
+                </div>
+              </dialog>
+            </div>
+            <label>How are you arriving near the tour?
+              <select name="arrivalMode"><option>Not decided</option><option>Train</option><option>Bus</option><option>Flight</option></select>
+            </label>
+            <label>Starting city and country <span class="optional">(optional)</span>
+              <input type="text" name="origin" autocomplete="off" placeholder="For example, Delhi, India or London, UK">
+            </label>
+            <label class="field-wide">Preferred station, bus point or airport <span class="optional">(optional)</span>
+              <input type="text" name="arrivalPoint" id="arrival-point" placeholder="Choose a route to see likely gateways">
+            </label>
+          </div>
+          <section class="availability-panel" aria-labelledby="availability-title">
+            <div class="availability-heading">
+              <div><p class="eyebrow">Dates &amp; seats</p><h3 id="availability-title">Check tour availability</h3></div>
+              <span class="availability-badge">Demo · no live inventory</span>
+            </div>
+            <p>Choose your route and both dates, then check seats. Live operator inventory is not connected in this prototype, so availability cannot be confirmed or reserved here.</p>
+            <button class="button button-quiet" id="check-availability" type="button">Check live seats</button>
+            <p class="availability-status" id="availability-status" role="status" aria-live="polite">Live seats have not been checked. No seats are held in this demo.</p>
+          </section>
+          <section class="route-map" id="route-map" data-route="overview" aria-labelledby="route-map-title">
+            <div class="route-map-heading">
+              <div><p class="eyebrow">A route at a glance</p><h3 id="route-map-title">Choose a place to trace the journey</h3></div>
+              <p class="route-map-status" id="route-map-status" role="status" aria-live="polite"><span class="route-compass" aria-hidden="true">✥</span><span id="route-map-message">Select a route or tap a map pin.</span></p>
+            </div>
+            <div class="route-map-frame">
+              <svg class="route-map-svg" viewBox="0 0 400 300" role="group" aria-label="Illustrative, interactive route map of West Bengal">
+                <g class="map-camera" id="map-camera">
+                  <path class="map-land" d="M183 12 221 31 211 65 229 90 217 119 239 145 222 175 242 200 228 233 246 264 229 292 185 282 161 263 146 231 151 197 137 170 145 137 127 105 146 76 143 44 161 22Z"></path>
+                  <path class="map-river" d="M176 18 C185 57 168 75 182 108 S196 159 185 189 S206 230 193 277"></path>
+                  <path class="map-route route-path mode-road" data-route-path="kolkata" d="M180 218 Q198 202 216 218"></path>
+                  <path class="map-route route-path mode-rail" data-route-path="darjeeling" d="M198 218 C191 178 167 145 170 105 S183 68 190 45"></path>
+                  <path class="map-route route-path mode-flight" data-route-path="darjeeling" d="M204 218 C202 168 181 103 194 45"></path>
+                  <path class="map-route route-path mode-rail" data-route-path="dooars" d="M198 218 C190 180 187 150 191 112"></path>
+                  <path class="map-route route-path mode-road" data-route-path="dooars" d="M191 112 C203 101 200 87 190 75"></path>
+                  <path class="map-route route-path mode-boat" data-route-path="sundarbans" d="M198 218 C220 229 251 239 292 256"></path>
+                  <path class="map-route route-path mode-rail" data-route-path="coast" d="M198 218 C164 231 120 244 74 258"></path>
+                  <path class="map-route route-path mode-rail" data-route-path="santiniketan" d="M198 218 C163 190 125 167 95 143"></path>
+                  <path class="map-route route-path mode-rail" data-route-path="circuit" d="M198 218 C176 158 166 89 190 45"></path>
+                  <path class="map-route route-path mode-road" data-route-path="circuit" d="M190 45 C215 115 210 180 198 218"></path>
+                  <path class="map-route route-path mode-boat" data-route-path="circuit" d="M198 218 C220 229 251 239 292 256 C278 231 232 218 198 218"></path>
+                  <g class="map-pin" data-map-pin="darjeeling" role="button" tabindex="0" aria-label="Choose Darjeeling" aria-pressed="false">
+                    <circle class="pin-halo" cx="190" cy="45" r="15"></circle><circle class="pin-dot" cx="190" cy="45" r="5"></circle><text x="203" y="42">Darjeeling</text>
+                  </g>
+                  <g class="map-pin" data-map-pin="dooars" role="button" tabindex="0" aria-label="Choose the Dooars" aria-pressed="false">
+                    <circle class="pin-halo" cx="191" cy="112" r="15"></circle><circle class="pin-dot" cx="191" cy="112" r="5"></circle><text x="204" y="109">Dooars</text>
+                  </g>
+                  <g class="map-pin" data-map-pin="santiniketan" role="button" tabindex="0" aria-label="Choose Santiniketan" aria-pressed="false">
+                    <circle class="pin-halo" cx="95" cy="143" r="15"></circle><circle class="pin-dot" cx="95" cy="143" r="5"></circle><text x="42" y="133">Santiniketan</text>
+                  </g>
+                  <g class="map-pin" data-map-pin="kolkata" role="button" tabindex="0" aria-label="Choose Kolkata" aria-pressed="false">
+                    <circle class="pin-halo" cx="198" cy="218" r="15"></circle><circle class="pin-dot" cx="198" cy="218" r="5"></circle><text x="208" y="216">Kolkata</text>
+                  </g>
+                  <g class="map-pin" data-map-pin="coast" role="button" tabindex="0" aria-label="Choose Digha and the coast" aria-pressed="false">
+                    <circle class="pin-halo" cx="74" cy="258" r="15"></circle><circle class="pin-dot" cx="74" cy="258" r="5"></circle><text x="40" y="283">Coast</text>
+                  </g>
+                  <g class="map-pin" data-map-pin="sundarbans" role="button" tabindex="0" aria-label="Choose the Sundarbans" aria-pressed="false">
+                    <circle class="pin-halo" cx="292" cy="256" r="15"></circle><circle class="pin-dot" cx="292" cy="256" r="5"></circle><text x="302" y="263">Sundarbans</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="route-map-legend" aria-label="Indicative transport connections">
+              <span><i class="route-swatch mode-flight"></i>Air</span>
+              <span><i class="route-swatch mode-rail"></i>Rail</span>
+              <span><i class="route-swatch mode-road"></i>Road</span>
+              <span><i class="route-swatch mode-boat"></i>Boat</span>
+            </div>
+            <p class="map-caption">Schematic only—not a navigation map. Route lines suggest connections; actual rail, road, boat and weather conditions are confirmed before travel.</p>
+          </section>
+          <p class="gateway-guidance" id="gateway-guidance" role="status" aria-live="polite">Choose a route to see likely arrival gateways.</p>
+          <p class="transfer-caveat">Gateway suggestions are starting points, not fixed pickup bookings. We’ll confirm the nearest practical point, transfer schedule, provider and any fare with you before booking; your planned return is to the same agreed point. International tickets and visas are not included.</p>
+          <fieldset class="choice-fieldset">
+            <legend>Who is this trip for?</legend>
+            <div class="choice-grid">
+              <label class="choice"><input type="radio" name="group" value="Couple" required><span>♡</span> Couple</label>
+              <label class="choice"><input type="radio" name="group" value="Family"><span>⌂</span> Family</label>
+              <label class="choice"><input type="radio" name="group" value="Friends"><span>♧</span> Friends</label>
+              <label class="choice"><input type="radio" name="group" value="Business"><span>▤</span> Business</label>
+              <label class="choice"><input type="radio" name="group" value="Senior travellers"><span>◷</span> Senior travellers</label>
+              <label class="choice"><input type="radio" name="group" value="Solo"><span>↗</span> Solo</label>
+            </div>
+          </fieldset>
+          <p class="step-tip">Tip: Darjeeling, the Dooars, the delta and the coast are far apart. A Bengal circuit needs several transfer days.</p>
+        </fieldset>
+
+        <fieldset class="wizard-step" data-step="2" aria-labelledby="step-stay" hidden>
+          <legend id="step-stay" tabindex="-1"><span>02</span> Choose your stay and pace</legend>
+          <p class="step-intro">We’ll confirm real property names, features, price and availability before anything is booked. These are stay categories, not hotel listings.</p>
+          <fieldset class="choice-fieldset">
+            <legend>What kind of stay suits you?</legend>
+            <div class="stay-choice-grid">
+              <label class="stay-choice"><input type="radio" name="stay" value="Standard" required><span><b>Standard</b><small>Comfortable base; private room and attached bathroom. Breakfast where offered.</small></span></label>
+              <label class="stay-choice"><input type="radio" name="stay" value="Premium"><span><b>Premium</b><small>More room or facilities; dining and scenic settings where offered.</small></span></label>
+            </div>
+          </fieldset>
+          <p class="fine-print">These are illustrative stay categories, not named hotels or confirmed amenities. We’ll share actual property details and availability for approval.</p>
+          <div class="form-grid step-fields">
+            <label>Trip pace
+              <select name="pace"><option>Balanced</option><option>Easy and unhurried</option><option>Full days, more sights</option></select>
+            </label>
+            <label>Extra nights you would like to add
+              <select name="extraNights"><option value="0">No extra nights</option><option value="1">1 night</option><option value="2">2 nights</option><option value="3">3 nights</option><option value="4">4 nights</option><option value="5">5 nights</option></select>
+            </label>
+          </div>
+          <label class="check-row"><input type="checkbox" name="sightseeing" value="Yes"> Include optional extra sightseeing</label>
+          <label class="check-row"><input type="checkbox" name="accessible" value="Yes"> Please suggest an easier-walking, senior-friendly plan</label>
+          <p class="step-tip">The planner will add the minimum extra nights needed for any seasonal event you choose.</p>
+        </fieldset>
+
+        <fieldset class="wizard-step" data-step="3" aria-labelledby="step-food" hidden>
+          <legend id="step-food" tabindex="-1"><span>03</span> Food is part of the journey</legend>
+          <p class="step-intro">Local meals and regional drinks are included in every Akankha trip package—not an optional add-on. What’s served depends on the region, season and your dietary needs.</p>
+          <div class="included-meals">
+            <span aria-hidden="true">✓</span>
+            <div><strong>Included in every package</strong><p>Kolkata favourites, hill-town momos and tea, seasonal pitha or coastal seafood—chosen for your route. Alcoholic drinks are not included.</p></div>
+          </div>
+          <div class="form-grid step-fields">
+            <label>Dietary preference
+              <select name="diet">
+                <option>No preference</option><option>Vegetarian</option><option>Vegan</option><option>Jain</option><option>Halal</option><option>Other / allergies noted below</option>
+              </select>
+            </label>
+            <label class="field-wide">Allergies or food requests <span class="optional">(optional)</span>
+              <textarea name="foodNotes" rows="3" placeholder="Tell us about allergies, ingredients to avoid or preferred drinks"></textarea>
+            </label>
+          </div>
+          <fieldset class="choice-fieldset culture-choices">
+            <legend>Would you like to explore local culture? These extras are optional.</legend>
+            <label class="addon"><input type="checkbox" name="culture" value="Textiles, special clothing and regional dress"><span><b>Textiles &amp; special clothing</b><small>Discover regional dress, weaving, fabrics and how garments are made.</small></span></label>
+            <label class="addon"><input type="checkbox" name="culture" value="Local crafts and artisan visit"><span><b>Crafts &amp; makers</b><small>Meet artisans and explore local crafts; keepsakes are your choice.</small></span></label>
+          </fieldset>
+        </fieldset>
+
+        <fieldset class="wizard-step" data-step="4" aria-labelledby="step-events" hidden>
+          <legend id="step-events" tabindex="-1"><span>04</span> Seasonal occasions &amp; experiences</legend>
+          <p class="step-intro">Suggestions below depend on your arrival month and route. Select an event to add the extra nights needed to attend at a comfortable pace.</p>
+          <div class="event-panel">
+            <h3>Possible occasions during your visit</h3>
+            <p id="event-guidance" class="form-help">Choose your route and arrival date in step 1 to see seasonal matches.</p>
+            <div id="event-options" class="event-options" aria-live="polite"></div>
+          </div>
+          <div id="event-length" class="trip-length-note" aria-live="polite"></div>
+          <div class="addon-grid activity-grid" id="activity-options">
+            <h3 class="field-wide">Optional activities for this route</h3>
+            <p class="form-help field-wide" id="activity-guidance">Choose a route to see locally relevant activities.</p>
+            <label class="addon" data-locations="kolkata,circuit"><input type="checkbox" name="activities" value="Kolkata neighbourhood and heritage walk"><span><b>Kolkata heritage walk</b><small>City neighbourhoods, history and food culture.</small></span></label>
+            <label class="addon" data-locations="darjeeling,circuit"><input type="checkbox" name="activities" value="Guided Darjeeling-area trek or hike"><span><b>Hill trek or hike</b><small>Darjeeling area; route matched to group and conditions.</small></span></label>
+            <label class="addon" data-locations="darjeeling,circuit"><input type="checkbox" name="activities" value="Paragliding near Darjeeling, subject to operator and weather"><span><b>Paragliding</b><small>Darjeeling area only; operator, weather and safety checks apply.</small></span></label>
+            <label class="addon" data-locations="darjeeling,circuit"><input type="checkbox" name="activities" value="Teesta corridor river rafting, subject to operator and river conditions"><span><b>River rafting</b><small>Teesta corridor; allow for travel, season and river conditions.</small></span></label>
+            <label class="addon" data-locations="dooars"><input type="checkbox" name="activities" value="Guided Dooars nature walk, subject to local access and conditions"><span><b>Guided forest-edge walk</b><small>Dooars area; route, access and timing depend on local permissions and conditions.</small></span></label>
+            <label class="addon" data-locations="dooars"><input type="checkbox" name="activities" value="Dooars river and village visit, subject to local operator and conditions"><span><b>River &amp; village visit</b><small>Choose a locally guided outing; river conditions and community access vary.</small></span></label>
+            <label class="addon" data-locations="sundarbans,circuit"><input type="checkbox" name="activities" value="Guided Sundarbans boat trip, subject to permits and conditions"><span><b>Sundarbans boat trip</b><small>Registered operator, route permits and local conditions apply.</small></span></label>
+            <label class="addon" data-locations="coast"><input type="checkbox" name="activities" value="Guided coastal nature walk"><span><b>Coastal nature walk</b><small>Route and timing depend on tides and local guidance.</small></span></label>
+            <label class="addon" data-locations="santiniketan"><input type="checkbox" name="activities" value="Guided arts, crafts and village visit"><span><b>Arts &amp; village visit</b><small>Locally hosted visit, arranged with the community.</small></span></label>
+          </div>
+          <p class="fine-print">Activities are requests, not guaranteed bookings. The operator must confirm them after checking weather, safety, permits and availability. Conditions can still change on the day; we’ll discuss an alternative if needed.</p>
+          <div class="photographer-choice">
+            <label class="check-row"><input type="checkbox" id="photographer" name="photographer" value="Yes"> I’d like a local photographer to capture trip moments</label>
+            <fieldset id="album-options" class="choice-fieldset album-options" hidden>
+              <legend>Would you like a printed photo album as a keepsake?</legend>
+              <div class="choice-grid">
+                <label class="choice"><input type="radio" name="album" value="Yes"><span>✓</span> Yes, please</label>
+                <label class="choice"><input type="radio" name="album" value="No"><span>×</span> No, digital photos only</label>
+              </div>
+            </fieldset>
+          </div>
+        </fieldset>
+
+        <fieldset class="wizard-step" data-step="5" aria-labelledby="step-travellers" hidden>
+          <legend id="step-travellers" tabindex="-1"><span>05</span> Traveller details &amp; ID verification</legend>
+          <p class="step-intro">Add a name and age for each traveller, then choose the ID type they can verify with. This prototype does not accept ID numbers or files; a live service should verify documents through a secure KYC provider.</p>
+          <div class="candidate-list" id="candidate-fields" aria-live="polite"></div>
+          <aside class="identity-notice">
+            <strong>Identity uploads are disabled in this demo.</strong>
+            <p>Do not enter or upload real Aadhaar, voter ID, passport or other identity documents here. In a live booking, verification should happen directly with a secure provider, with limited retention.</p>
+          </aside>
+        </fieldset>
+
+        <fieldset class="wizard-step" data-step="6" aria-labelledby="step-contact" hidden>
+          <legend id="step-contact" tabindex="-1"><span>06</span> Contact &amp; booking preview</legend>
+          <p class="step-intro">Use sample contact details only. The preview stays in this tab; no personal details are sent or saved, and no booking is created.</p>
+          <div class="form-grid">
+            <label>Name<input name="name" autocomplete="name" required></label>
+            <label>Email<input type="email" name="email" autocomplete="email" required></label>
+            <label>Booking contact phone <input type="tel" name="phone" autocomplete="tel" placeholder="Use a sample number only" required></label>
+            <label class="field-wide">Anything else we should know? <span class="optional">(optional)</span><textarea name="notes" rows="3" placeholder="Interests, room needs, accessibility or special occasions"></textarea></label>
+          </div>
+          <section class="verification-panel" aria-labelledby="verification-title">
+            <div><p class="eyebrow">Phone verification</p><h3 id="verification-title">OTP service not connected</h3></div>
+            <p id="otp-status" role="status" aria-live="polite">No SMS will be sent and this demo cannot verify a phone number.</p>
+            <div class="otp-controls">
+              <label>One-time password<input type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Available in a live booking" disabled></label>
+              <button class="button button-quiet" type="button" disabled>Send OTP</button>
+            </div>
+          </section>
+          <section class="payment-hold-note" aria-labelledby="payment-hold-title">
+            <p class="eyebrow">When bookings are live</p>
+            <h3 id="payment-hold-title">24 hours to complete payment</h3>
+            <p>The 24-hour payment window should begin only after phone verification, traveller checks and a server-confirmed seat hold. If payment is not completed, the hold expires. This prototype does not reserve seats, start a timer or take payment.</p>
+          </section>
+          <label class="check-row consent-row"><input type="checkbox" name="demoConsent" required> I understand this is a demo; my details will not be sent or saved.</label>
+          <button class="button button-dark submit-button" type="submit" data-magnetic>Preview my trip <span aria-hidden="true">→</span></button>
+          <div class="request-preview" id="request-preview" role="status" aria-live="polite" hidden></div>
+        </fieldset>
+
+        <div class="wizard-actions">
+          <button class="button button-quiet" id="previous-step" type="button" disabled>← Back</button>
+          <button class="button button-dark" id="next-step" type="button">Next step <span aria-hidden="true">→</span></button>
+        </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="planning-caveat">
+      <p><strong>Seasonal and cultural visits need care.</strong> Festival dates shift with local calendars. Visits to Bonedi Bari homes or private wedding ceremonies are only possible with explicit host permission or a personal invitation; guests are never promised access or participation. Peak-season guidance is indicative, not live event, weather or property availability.</p>
+      <a href="home.html">← Return to destinations</a>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="wordmark" href="index.html">akankha<span>.</span></a><p>Thoughtful journeys, grounded in place.</p><a href="home.html#places">Find a destination</a><small>Demo only. Nothing is sent, saved, booked or paid for.</small></footer>
+</body>
+</html>
