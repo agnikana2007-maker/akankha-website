@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role { CUSTOMER VENDOR ADMIN }
+enum VendorType { ARTISAN HANDLOOM DESIGNER GUIDE PHOTOGRAPHER EXPERIENCE TRANSPORT HOMESTAY }
+enum VerificationStatus { PENDING APPROVED REJECTED }
+enum BookingStatus { DRAFT ENQUIRY PENDING_PAYMENT CONFIRMED CANCELLED COMPLETED REFUND_REQUESTED }
+enum DateCertainty { CONFIRMED ESTIMATED }
+enum Access { PUBLIC INVITATION_ONLY PERMISSION_REQUIRED }
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  passwordHash  String?
+  role          Role     @default(CUSTOMER)
+  language      String   @default("en")
+  currency      String   @default("USD")
+  consentAt     DateTime?
+  createdAt     DateTime @default(now())
+  trips         Trip[]
+  conversations Conversation[]
+  bookings      Booking[]
+  vendor        Vendor?
+}
+
+model Destination {
+  id          String @id @default(cuid())
+  name        String
+  state       String
+  lat         Float?
+  lng         Float?
+  bestMonths  String?
+  summary     String?
+  festivals   Festival[]
+}
+
+model Festival {
+  id            String   @id @default(cuid())
+  name          String
+  state         String
+  destinationId String?
+  destination   Destination? @relation(fields: [destinationId], references: [id])
+  startDate     DateTime
+  endDate       DateTime
+  certainty     DateCertainty
+  access        Access   @default(PUBLIC)
+  category      String?
+  significance  String?
+  sourceUrl     String?
+}
+
+model Vendor {
+  id          String @id @default(cuid())
+  userId      String @unique
+  user        User   @relation(fields: [userId], references: [id])
+  type        VendorType
+  displayName String
+  location    String?
+  status      VerificationStatus @default(PENDING)
+  commissionPct Decimal @default(10)
+  listings    Listing[]
+}
+
+model Listing {
+  id        String @id @default(cuid())
+  vendorId  String
+  vendor    Vendor @relation(fields: [vendorId], references: [id])
+  title     String
+  description String?
+  priceMinor Int
+  currency  String @default("INR")
+  active    Boolean @default(false)
+}
+
+model Trip {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id])
+  title     String
+  requirements Json
+  itinerary Json?
+  budgetMinor Int?
+  currency  String @default("USD")
+  createdAt DateTime @default(now())
+  bookings  Booking[]
+}
+
+model Booking {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id])
+  tripId    String?
+  trip      Trip?  @relation(fields: [tripId], references: [id])
+  kind      String
+  provider  String
+  providerRef String?
+  status    BookingStatus @default(DRAFT)
+  amountMinor Int?
+  currency  String @default("USD")
+  userApprovedAt DateTime?
+  createdAt DateTime @default(now())
+}
+
+model Conversation {
+  id        String @id @default(cuid())
+  userId    String
+  user      User   @relation(fields: [userId], references: [id])
+  tripId    String?
+  messages  Json
+  updatedAt DateTime @updatedAt
+}
+
+model AiActionLog {
+  id        String @id @default(cuid())
+  userId    String?
+  agent     String
+  action    String
+  input     Json?
+  output    Json?
+  error     String?
+  createdAt DateTime @default(now())
+}
