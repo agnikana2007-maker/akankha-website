@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -84,9 +85,12 @@ export default async function AdminFestivals() {
 
       <ul className="mt-8 space-y-2">
         {festivals.map((f) => (
-          <li key={f.id} className="flex items-center justify-between rounded bg-white p-3 text-sm shadow-sm">
+          <li key={f.id} className="flex items-center justify-between gap-4 rounded bg-white p-3 text-sm shadow-sm">
             <span>{f.name} ({f.state}) {f.startDate.toISOString().slice(0, 10)} to {f.endDate.toISOString().slice(0, 10)}, {f.certainty.toLowerCase()}, {f.access.replace("_", " ").toLowerCase()}</span>
-            <form action={deleteFestival}><input type="hidden" name="id" value={f.id} /><button className="text-maroon-600 underline">Delete</button></form>
+            <span className="flex gap-4">
+              <Link href={`/admin/festivals/${f.id}`} className="underline">Edit</Link>
+              <form action={deleteFestival}><input type="hidden" name="id" value={f.id} /><button className="text-maroon-600 underline">Delete</button></form>
+            </span>
           </li>
         ))}
       </ul>
