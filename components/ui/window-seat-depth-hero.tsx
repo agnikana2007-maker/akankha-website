@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type RefObject } from "react";
 import Link from "next/link";
 import {
   motion,
@@ -15,14 +15,13 @@ import {
 import { ArrowDown, ArrowRight } from "lucide-react";
 
 /* Scroll-driven window hero. A row of cabin windows, each showing a different Indian place.
-   Scrolling walks up to the middle window (Kerala backwaters), flies through it, and settles over the view.
+   Click a window to select it, then scroll: the camera walks up to it, flies through it and settles over the view.
    Under reduced motion, or if WebGL is unavailable, the row of windows stands still with its headline. */
 
 const FONTS = "https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap";
-const PHOTO = "/images/hero/kerala.jpg";
-// White is near, black is far.
+// White is near, black is far. One simple depth map is shared by every window.
 const DEPTH_MAP = "/images/hero/kerala-depth.svg";
-const PHOTO_ASPECT = 2200 / 1467;
+const PHOTO_ASPECT = 3 / 2;
 
 type Route = {
   place: string;
@@ -34,11 +33,11 @@ type Route = {
 const ROUTES: Route[] = [
   { place: "Darjeeling", region: "West Bengal", img: "/images/hero/darjeeling.jpg", pos: "50% 50%" },
   { place: "Kolkata", region: "West Bengal", img: "/images/hero/kolkata.jpg", pos: "50% 50%" },
-  { place: "Kerala backwaters", region: "Kerala", img: PHOTO, pos: "61% 50%" },
+  { place: "Kerala", region: "Backwaters", img: "/images/hero/kerala.jpg", pos: "61% 50%" },
   { place: "Jaipur", region: "Rajasthan", img: "/images/hero/jaipur.jpg", pos: "50% 50%" },
   { place: "Varanasi", region: "Uttar Pradesh", img: "/images/hero/varanasi.jpg", pos: "50% 55%" },
 ];
-const MIDDLE = 2;
+const DEFAULT_SELECTED = 2;
 
 const INK = "#1f2328";
 const HEATHER = "#8a2a2b";
@@ -49,7 +48,8 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const REVEAL_DEPTH = 0.025;
 const PANE_DEPTH = 0.05;
 const OUTER_PANE_DEPTH = 0.058;
-const VIEW_DEPTH = 1.5;
+// Larger depth means the view grows less while flying through, which keeps the photo sharper.
+const VIEW_DEPTH = 3;
 const PANE_INSET = 0.115;
 
 const HEAD_OUT = [0.04, 0.12] as const;
@@ -232,7 +232,7 @@ function photoView(rect: Rect) {
   let dv = 1;
   if (aspect > PHOTO_ASPECT) dv = PHOTO_ASPECT / aspect;
   else du = aspect / PHOTO_ASPECT;
-  const overscan = 1.12;
+  const overscan = 1.05;
   du /= overscan;
   dv /= overscan;
   const u0 = Math.min(1 - du, Math.max(0, 0.56 - du / 2));
@@ -348,6 +348,7 @@ function useWindowWalk({
   overRef,
   progress,
   enabled,
+  selected,
 }: {
   canvasRef: RefObject<HTMLCanvasElement | null>;
   frameRef: RefObject<HTMLDivElement | null>;
@@ -355,6 +356,7 @@ function useWindowWalk({
   overRef: RefObject<HTMLDivElement | null>;
   progress: MotionValue<number>;
   enabled: boolean;
+  selected: number;
 }) {
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
 
@@ -364,6 +366,8 @@ function useWindowWalk({
     const wall = wallRef.current;
     const over = overRef.current;
     if (!enabled || !canvas || !frame || !wall || !over) return;
+
+    setState("loading");
 
     const attrs: WebGLContextAttributes = {
       alpha: true,
@@ -465,8 +469,8 @@ function useWindowWalk({
 
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const phone = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
-    const dprCap = phone ? 1.5 : 1.75;
-    const maxPixels = phone ? 1_600_000 : 2_600_000;
+    const dprCap = 2;
+    const maxPixels = phone ? 2_500_000 : 5_000_000;
 
     const pointer = { x: 0, y: 0 };
     const lean: Spring = { x: 0, y: 0, vx: 0, vy: 0 };
@@ -477,7 +481,7 @@ function useWindowWalk({
     let walkKey = "";
 
     const middle = (layer: HTMLElement) => {
-      const fig = layer.querySelectorAll<HTMLElement>("[data-window]")[MIDDLE];
+      const fig = layer.querySelectorAll<HTMLElement>("[data-window]")[selected];
       return {
         fig,
         reveal: fig?.querySelector<HTMLElement>("[data-reveal]") ?? null,
@@ -649,7 +653,7 @@ function useWindowWalk({
     };
     canvas.addEventListener("webglcontextlost", onLost);
 
-    Promise.all([loadImage(PHOTO), loadImage(DEPTH_MAP)]).then(([photo, map]) => {
+    Promise.all([loadImage(ROUTES[selected].img), loadImage(DEPTH_MAP)]).then(([photo, map]) => {
       if (disposed) return;
       if (!upload(0, photo, true) || !upload(1, map, false) || gl.getError() !== gl.NO_ERROR) {
         fail();
@@ -675,6 +679,10 @@ function useWindowWalk({
         layer.style.transform = "";
         layer.style.visibility = "";
       });
+      [wallMid, overMid].forEach((mid) => {
+        if (mid.reveal) mid.reveal.style.transform = "";
+        if (mid.pane) mid.pane.style.transform = "";
+      });
       if (grain) grain.style.transform = "";
       if (wallView) {
         const st = wallView.style;
@@ -686,36 +694,58 @@ function useWindowWalk({
       gl.deleteShader(vs);
       gl.deleteShader(fs);
     };
-  }, [canvasRef, frameRef, wallRef, overRef, progress, enabled]);
+  }, [canvasRef, frameRef, wallRef, overRef, progress, enabled, selected]);
 
   return state;
 }
 
 /* ---------- windows ---------- */
 
-const OPEN_ORDER = [2, 1, 0, 1, 2];
-
 function CabinWindow({
   route,
   index,
+  selected,
+  onSelect,
   part,
   show,
   reduce,
 }: {
   route: Route;
   index: number;
+  selected: number;
+  onSelect: (i: number) => void;
   part: "wall" | "over";
   show: boolean;
   reduce: boolean;
 }) {
-  const isMiddle = index === MIDDLE;
+  const isSel = index === selected;
   const onWall = part === "wall";
-  const drawBlind = reduce || (onWall ? !isMiddle : isMiddle);
-  const order = OPEN_ORDER[index];
+  const interactive = onWall && !reduce;
+  const drawBlind = reduce || (onWall ? !isSel : isSel);
+  const order = Math.abs(index - selected);
   const open = reduce || show;
 
   return (
-    <figure data-window className="wsd-win">
+    <figure
+      data-window
+      data-selected={onWall && isSel ? "true" : undefined}
+      className={interactive ? "wsd-win wsd-pick" : "wsd-win"}
+      role={interactive ? "button" : undefined}
+      tabIndex={interactive ? 0 : undefined}
+      aria-pressed={interactive ? isSel : undefined}
+      aria-label={interactive ? `Select ${route.place}, then scroll to enter` : undefined}
+      onClick={interactive ? () => onSelect(index) : undefined}
+      onKeyDown={
+        interactive
+          ? (e: ReactKeyboardEvent<HTMLElement>) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSelect(index);
+              }
+            }
+          : undefined
+      }
+    >
       {onWall && <div className="wsd-frame" aria-hidden />}
       <div data-reveal className={onWall ? "wsd-reveal" : "wsd-reveal wsd-ghost"} aria-hidden />
       <div data-pane className={onWall ? "wsd-pane" : "wsd-pane wsd-ghost"}>
@@ -724,7 +754,7 @@ function CabinWindow({
           <img
             src={route.img}
             alt={`${route.place}, ${route.region}`}
-            className={isMiddle ? "wsd-view wsd-view-wide" : "wsd-view"}
+            className={isSel ? "wsd-view wsd-view-wide" : "wsd-view"}
             style={{ objectPosition: route.pos }}
             decoding="async"
           />
@@ -745,6 +775,11 @@ function CabinWindow({
           </div>
         )}
       </div>
+      {onWall && (
+        <figcaption className="wsd-cap" style={{ fontWeight: isSel ? 600 : 400, color: isSel ? HEATHER : INK }}>
+          {route.place}
+        </figcaption>
+      )}
     </figure>
   );
 }
@@ -753,15 +788,28 @@ function WindowRow({
   part,
   show,
   reduce,
+  selected,
+  onSelect,
 }: {
   part: "wall" | "over";
   show: boolean;
   reduce: boolean;
+  selected: number;
+  onSelect: (i: number) => void;
 }) {
   return (
     <div data-row className="wsd-row">
       {ROUTES.map((route, i) => (
-        <CabinWindow key={route.place} route={route} index={i} part={part} show={show} reduce={reduce} />
+        <CabinWindow
+          key={route.place}
+          route={route}
+          index={i}
+          selected={selected}
+          onSelect={onSelect}
+          part={part}
+          show={show}
+          reduce={reduce}
+        />
       ))}
     </div>
   );
@@ -830,7 +878,7 @@ const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#g)'/></svg>",
 )}")`;
 
-function Arrival({ show }: { show: boolean }) {
+function Arrival({ show, place }: { show: boolean; place: string }) {
   const fade = (delay: number) => ({
     initial: { opacity: 0, y: 14 },
     animate: show ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 },
@@ -851,7 +899,7 @@ function Arrival({ show }: { show: boolean }) {
       </h2>
       <div className="flex flex-col gap-6 text-white md:flex-row md:items-end md:justify-between">
         <motion.p {...fade(0.3)} className="max-w-[24rem] text-[15px] leading-[1.6] md:text-[17px]">
-          The Kerala backwaters are one stop of many. Tell the planner what you love and it builds the route around festivals, crafts and local experiences.
+          {place} is one stop of many. Tell the planner what you love and it builds the route around festivals, crafts and local experiences.
         </motion.p>
         <motion.div
           {...fade(0.45)}
@@ -902,6 +950,24 @@ const STYLES = `
   width: clamp(220px, min(21cqw, 34svh), 380px);
   aspect-ratio: 0.7;
   margin: 0;
+}
+.wsd-pick { cursor: pointer; }
+.wsd-pick:focus-visible { outline: 2px solid ${HEATHER}; outline-offset: 6px; border-radius: 50% / 36%; }
+.wsd-pick[data-selected="true"] .wsd-frame {
+  box-shadow:
+    0 0 0 3px ${HEATHER},
+    inset 0 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -6px 14px rgba(28, 36, 44, 0.06);
+}
+.wsd-cap {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 14px;
+  white-space: nowrap;
+  font-size: 14px;
+  letter-spacing: 0.01em;
 }
 @container (max-width: 640px) {
   .wsd-row { gap: 26px; bottom: 15svh; }
@@ -969,6 +1035,7 @@ export function WindowSeatDepthHero() {
   const wallRef = useRef<HTMLDivElement>(null);
   const overRef = useRef<HTMLDivElement>(null);
   const inView = useInView(frameRef, { once: true, amount: 0.3 });
+  const [selected, setSelected] = useState(DEFAULT_SELECTED);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const p = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
@@ -987,6 +1054,7 @@ export function WindowSeatDepthHero() {
     overRef,
     progress: p,
     enabled: !reduce,
+    selected,
   });
   const live = state === "ready";
   const still = reduce || state === "failed";
@@ -1018,7 +1086,7 @@ export function WindowSeatDepthHero() {
       >
         <div ref={wallRef} className="wsd-layer wsd-wall">
           <div data-grain className="wsd-grain" aria-hidden />
-          <WindowRow part="wall" show={show} reduce={still} />
+          <WindowRow part="wall" show={show} reduce={still} selected={selected} onSelect={setSelected} />
         </div>
 
         {!still && (
@@ -1033,7 +1101,7 @@ export function WindowSeatDepthHero() {
         )}
 
         <div ref={overRef} className="wsd-layer pointer-events-none z-20" aria-hidden>
-          {!still && <WindowRow part="over" show={show} reduce={still} />}
+          {!still && <WindowRow part="over" show={show} reduce={still} selected={selected} onSelect={setSelected} />}
         </div>
 
         <motion.div
@@ -1071,14 +1139,14 @@ export function WindowSeatDepthHero() {
               <MaskLine show={show} delay={0.9} reduce={false}>
                 <span className="flex items-center gap-2 text-[13px] font-medium opacity-70">
                   <ArrowDown className="h-3.5 w-3.5" strokeWidth={2} />
-                  Scroll to the middle window
+                  Pick a window, then scroll
                 </span>
               </MaskLine>
             </div>
           )}
         </motion.div>
 
-        {!still && <Arrival show={out} />}
+        {!still && <Arrival show={out} place={ROUTES[selected].place} />}
       </div>
     </section>
   );
