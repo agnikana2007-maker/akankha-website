@@ -3,7 +3,22 @@
 @tailwind utilities;
 
 body {
-  @apply bg-sand-50 text-forest-900 antialiased;
+  @apply bg-[#cfe6f7] text-forest-900 antialiased;
+}
+
+/* Home hero: show the cloud sky instead of the grey wall. Only the windows keep their own backgrounds. */
+section[aria-label="Travel India as a living culture"],
+section[aria-label="Travel India as a living culture"] > div {
+  background-color: transparent !important;
+}
+.wsd-wall {
+  background: none !important;
+}
+.wsd-grain {
+  display: none;
+}
+section[aria-label="Travel India as a living culture"] h1 {
+  color: #0f2a3d !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

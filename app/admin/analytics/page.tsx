@@ -32,8 +32,8 @@ export default async function Analytics() {
     prisma.supportRequest.groupBy({ by: ["status"], _count: { _all: true } }),
   ]);
 
-  const toRows = <T extends Record<string, unknown>>(arr: T[], key: keyof T): [string, number][] =>
-    arr.map((r) => [String(r[key]).toLowerCase(), (r as { _count: { _all: number } })._count._all]);
+  const toRows = (arr: unknown[], key: string): [string, number][] =>
+    (arr as Array<Record<string, unknown> & { _count: { _all: number } }>).map((r) => [String(r[key]).toLowerCase(), r._count._all]);
 
   return (
     <section className="mx-auto max-w-5xl px-4 py-12">

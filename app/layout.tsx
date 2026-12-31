@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Nav from "@/components/Nav";
+import SiteBackground from "@/components/SiteBackground";
 
 export const metadata: Metadata = {
   title: "Akankha | Cultural journeys through India",
@@ -11,6 +12,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <SiteBackground />
         <Nav />
         <main>{children}</main>
         <footer className="mt-16 bg-forest-900 px-4 py-8 text-center text-sm text-sand-100">

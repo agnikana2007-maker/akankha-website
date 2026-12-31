@@ -7,12 +7,13 @@ function addDays(iso: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-function normalise(next: Requirements, prev: Requirements): Requirements {
-  const merged: Requirements = { ...next };
-  (Object.keys(prev) as (keyof Requirements)[]).forEach((k) => {
-    const v = merged[k];
-    const empty = v === null || (Array.isArray(v) && v.length === 0);
-    if (empty) (merged as Record<string, unknown>)[k] = prev[k];
+function normalise(next: Partial<Requirements>, prev: Requirements): Requirements {
+  const merged = { ...prev } as Requirements;
+  const keys = Array.from(new Set([...Object.keys(prev), ...Object.keys(next)])) as (keyof Requirements)[];
+  keys.forEach((k) => {
+    const v = next[k];
+    const empty = v === undefined || v === null || (Array.isArray(v) && v.length === 0);
+    (merged as Record<string, unknown>)[k] = empty ? prev[k] : v;
   });
   if (merged.startDate && merged.durationDays && !merged.endDate) {
     merged.endDate = addDays(merged.startDate, merged.durationDays - 1);
