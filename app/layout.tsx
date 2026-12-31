@@ -14,7 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SiteBackground />
         <Nav />
-        <main className="bg-sand-50/70">{children}</main>
+        <main>{children}</main>
         <footer className="mt-16 bg-forest-900 px-4 py-8 text-center text-sm text-sand-100">
           Akankha. Prices and availability are shown only when supplied by a live provider. Demo data is always labelled.
         </footer>

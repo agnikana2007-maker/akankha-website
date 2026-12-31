@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 body {
-  @apply bg-[#8cbfe8] text-forest-900 antialiased;
+  @apply bg-[#cfe6f7] text-forest-900 antialiased;
 }
 
 @media (prefers-reduced-motion: reduce) {
